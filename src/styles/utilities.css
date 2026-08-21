@@ -1,0 +1,20 @@
+.container {
+  width: min(calc(100% - 2rem), var(--content-width));
+  margin-inline: auto;
+}
+
+.flow > * + * {
+  margin-block-start: var(--flow-space, var(--space-3));
+}
+
+.stack-lg {
+  --flow-space: var(--space-5);
+}
+
+.section {
+  padding-block: var(--space-7);
+}
+
+.muted {
+  color: var(--color-muted);
+}

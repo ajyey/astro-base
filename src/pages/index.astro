@@ -1,0 +1,21 @@
+---
+import Hero from '../components/sections/Hero.astro';
+import Container from '../components/ui/Container.astro';
+import { siteConfig } from '../config/site.ts';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+<SiteLayout title={siteConfig.name} description={siteConfig.description}>
+  <Hero
+    eyebrow="Local expertise"
+    heading="A clear headline for the client's primary service"
+    body="Replace this starter copy with a concise, evidence-based statement of who the business helps, what it provides, and why a visitor should take the next step."
+  />
+  <section class="section">
+    <Container>
+      <div class="flow">
+        <h2>Build client-specific sections here</h2>
+        <p class="muted">Keep route files thin. Compose reusable, intentional sections instead of growing page-level markup.</p>
+      </div>
+    </Container>
+  </section>
+</SiteLayout>

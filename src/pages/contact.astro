@@ -1,0 +1,21 @@
+---
+import ContactForm from '../components/forms/ContactForm.astro';
+import Container from '../components/ui/Container.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+---
+
+<SiteLayout
+  title="Contact"
+  description="Contact Example Business."
+>
+  <section class="section">
+    <Container>
+      <div class="content-narrow">
+        <p class="eyebrow">Contact</p>
+        <h1>Tell us how we can help.</h1>
+        <p>Send a message and a member of our team will follow up.</p>
+        <ContactForm />
+      </div>
+    </Container>
+  </section>
+</SiteLayout>

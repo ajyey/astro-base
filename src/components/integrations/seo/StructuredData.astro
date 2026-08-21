@@ -1,0 +1,10 @@
+---
+import { serializeJsonLd, type JsonLdValue } from '../../../lib/seo.ts';
+
+interface Props {
+  data?: JsonLdValue;
+}
+
+const { data } = Astro.props;
+---
+{data && <script type="application/ld+json" is:inline set:html={serializeJsonLd(data)} />}

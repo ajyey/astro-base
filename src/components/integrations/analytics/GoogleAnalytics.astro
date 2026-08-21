@@ -1,0 +1,17 @@
+---
+import { GA_MEASUREMENT_ID } from 'astro:env/client';
+
+const measurementId = GA_MEASUREMENT_ID?.trim();
+const enabled = typeof measurementId === 'string' && /^G-[A-Z0-9]+$/i.test(measurementId);
+---
+{enabled && measurementId && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
+    <script is:inline define:vars={{ measurementId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){window.dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', measurementId);
+    </script>
+  </>
+)}

@@ -1,0 +1,31 @@
+{
+  "name": "agency-astro-base",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc -p tsconfig.worker.json",
+    "test": "node scripts/run-tests.mjs",
+    "deploy": "npm run build && wrangler deploy",
+    "deploy:dry": "npm run build && wrangler deploy --dry-run",
+    "bootstrap": "node scripts/bootstrap.mjs",
+    "check:worker": "tsc -p tsconfig.worker.json",
+    "dev:cloudflare": "npm run build && wrangler dev",
+    "verify": "npm run check && npm test && npm run build && wrangler deploy --dry-run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "astro": "^7.1.6"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "typescript": "^6.0.3",
+    "wrangler": "^4.115.0"
+  }
+}

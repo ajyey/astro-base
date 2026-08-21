@@ -1,0 +1,30 @@
+---
+import Container from '../ui/Container.astro';
+
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  body: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const { eyebrow, heading, body, ctaLabel = 'Contact us', ctaHref = '/contact/' } = Astro.props;
+---
+<section class="hero section">
+  <Container>
+    <div class="hero__content flow stack-lg">
+      {eyebrow && <p class="hero__eyebrow">{eyebrow}</p>}
+      <h1>{heading}</h1>
+      <p class="hero__body">{body}</p>
+      <div><a class="button" href={ctaHref}>{ctaLabel}</a></div>
+    </div>
+  </Container>
+</section>
+
+<style>
+  .hero { background: var(--color-surface); }
+  .hero__content { max-width: var(--reading-width); }
+  .hero__eyebrow { color: var(--color-accent-strong); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+  .hero__body { color: var(--color-muted); font-size: var(--step-1); }
+</style>

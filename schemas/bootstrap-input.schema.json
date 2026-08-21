@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "bootstrap-input.schema.json",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "name",
+    "url",
+    "recipientEmail",
+    "fromEmail"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shortName": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "packageName": {
+      "type": "string"
+    },
+    "workerName": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "city": {
+      "type": "string"
+    },
+    "region": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "recipientEmail": {
+      "type": "string"
+    },
+    "fromEmail": {
+      "type": "string"
+    },
+    "turnstileHostnames": {
+      "type": "string"
+    },
+    "rateLimitNamespace": {
+      "type": "string"
+    },
+    "starterRef": {
+      "type": "string"
+    },
+    "starterCommit": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

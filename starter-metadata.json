@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.0.0",
+  "name": "agency-astro-base",
+  "version": "3.0.0",
+  "bootstrapContractVersion": "1.0.0",
+  "repository": "agency-astro-base",
+  "defaultRef": "v3.0.0",
+  "bootstrap": {
+    "command": "npm run bootstrap --",
+    "configSchema": "schemas/bootstrap-input.schema.json",
+    "originRecord": "docs/starter-origin.json"
+  },
+  "compatibleProspectFactory": ">=7.0.0"
+}

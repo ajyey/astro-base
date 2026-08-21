@@ -1,0 +1,150 @@
+---
+import { TURNSTILE_SITE_KEY } from 'astro:env/client';
+import Turnstile from '../integrations/turnstile/Turnstile.astro';
+
+const turnstileEnabled = Boolean(TURNSTILE_SITE_KEY?.trim());
+---
+
+<contact-form>
+  <form action="/api/contact" method="post">
+    <div class="form-grid">
+      <label>
+        <span>Name</span>
+        <input name="name" type="text" autocomplete="name" minlength="2" maxlength="100" required />
+      </label>
+
+      <label>
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" maxlength="254" required />
+      </label>
+
+      <label>
+        <span>Phone <small>(optional)</small></span>
+        <input name="phone" type="tel" autocomplete="tel" maxlength="50" />
+      </label>
+
+      <label class="form-message">
+        <span>How can we help?</span>
+        <textarea name="message" rows="6" minlength="10" maxlength="5000" required></textarea>
+      </label>
+    </div>
+
+    <div class="form-honeypot" aria-hidden="true">
+      <label>
+        Company
+        <input name="company" type="text" autocomplete="off" tabindex="-1" />
+      </label>
+    </div>
+
+    <Turnstile action="contact" />
+
+    {
+      !turnstileEnabled && (
+        <p class="form-config-warning" role="note">
+          This form is disabled until a Cloudflare Turnstile site key is configured.
+        </p>
+      )
+    }
+
+    <div class="form-actions">
+      <button type="submit" disabled={!turnstileEnabled}>Send message</button>
+      <p data-form-status role="status" aria-live="polite"></p>
+    </div>
+  </form>
+</contact-form>
+
+<script>
+  import '../../scripts/contact-form.ts';
+</script>
+
+<style>
+  form {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .form-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  label {
+    display: grid;
+    gap: var(--space-2);
+    font-weight: 650;
+  }
+
+  label small {
+    font-weight: 400;
+    color: var(--color-text-muted);
+  }
+
+  input,
+  textarea {
+    width: 100%;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+    padding: 0.8rem 0.9rem;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  button:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  .form-message {
+    grid-column: 1 / -1;
+  }
+
+  .form-honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  button {
+    border: 0;
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  [data-form-status],
+  .form-config-warning {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  @media (min-width: 42rem) {
+    .form-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

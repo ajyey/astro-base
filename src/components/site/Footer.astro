@@ -1,0 +1,19 @@
+---
+import { siteConfig } from '../../config/site.ts';
+import Container from '../ui/Container.astro';
+
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <Container>
+    <div class="site-footer__inner">
+      <p>© {year} {siteConfig.name}. All rights reserved.</p>
+      {siteConfig.contact.phone && <a href={`tel:${siteConfig.contact.phone.replace(/[^+\d]/g, '')}`}>{siteConfig.contact.phone}</a>}
+    </div>
+  </Container>
+</footer>
+
+<style>
+  .site-footer { border-top: 1px solid var(--color-border); padding-block: var(--space-5); color: var(--color-muted); }
+  .site-footer__inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); }
+</style>

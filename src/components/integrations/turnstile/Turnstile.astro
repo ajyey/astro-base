@@ -1,0 +1,30 @@
+---
+import { TURNSTILE_SITE_KEY } from 'astro:env/client';
+
+interface Props {
+  action?: string;
+}
+
+const { action = 'contact' } = Astro.props;
+const siteKey = TURNSTILE_SITE_KEY?.trim();
+const enabled = Boolean(siteKey);
+---
+
+{
+  enabled && siteKey && (
+    <>
+      <script
+        is:inline
+        async
+        defer
+        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
+      ></script>
+      <div
+        class="cf-turnstile"
+        data-sitekey={siteKey}
+        data-action={action}
+        data-theme="auto"
+      ></div>
+    </>
+  )
+}
