@@ -1,4 +1,5 @@
 import sitemap from '@astrojs/sitemap';
+import icon from 'astro-icon';
 import { defineConfig, envField } from 'astro/config';
 import { siteConfig } from './src/config/site.ts';
 
@@ -6,6 +7,7 @@ export default defineConfig({
   site: siteConfig.url,
   output: 'static',
   integrations: [
+    icon(),
     sitemap({
       filter: (page) => {
         const pathname = new URL(page).pathname.replace(/\/$/, '');
