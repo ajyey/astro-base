@@ -14,6 +14,7 @@ Preserve `AGENTS.md`. In particular:
 - Astro static generation is the default.
 - Do not add React, Vue, Svelte, Tailwind, or another UI framework unless a client requirement justifies it.
 - Prefer native HTML and CSS; use a Web Component only for isolated client behavior.
+- Use Astro Icon + Lucide (`lucide:*`) for ordinary interface icons. Do not introduce copied inline SVG paths or another general-purpose icon library without a concrete design requirement.
 - Keep route files thin and compose layouts/sections/components.
 - Cloudflare Workers + Static Assets is the deployment target.
 - Preserve the baseline Cloudflare `_headers`, skip navigation, current-page navigation semantics, focus styling, and reduced-motion handling.
@@ -84,6 +85,7 @@ Review and update at minimum:
 - `src/pages/`
 - `src/components/sections/`
 - `src/styles/tokens.css`
+- Lucide icon choices used by components, keeping `astro-icon` as the renderer
 - favicon/social image assets as appropriate
 
 Centralize reusable business facts in `src/config/site.ts`; do not scatter phone numbers, addresses, or business identity through page markup.
