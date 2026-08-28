@@ -16,6 +16,9 @@ This repository is the canonical baseline for managed client websites. Preserve 
 - Do not add React, Vue, Svelte, Tailwind, or another UI/runtime framework without a concrete requirement.
 - Use Web Components for isolated client-side behavior that genuinely needs JavaScript.
 - Keep CSS split into tokens, reset, global rules, and a small utilities file. Brand a client by changing tokens/components rather than importing a generic design system.
+- Use Astro Icon with the Lucide Iconify set as the default interface-icon system. Reference Lucide icons with `lucide:*` names through `Icon` from `astro-icon/components`.
+- Prefer Lucide for interface and semantic icons instead of hand-maintained inline SVG markup or additional icon libraries. Use a custom local SVG only when the client brand or design genuinely requires artwork Lucide does not provide.
+- Treat purely decorative icons as hidden from assistive technology; icon-only interactive controls still require an accessible name on the control itself.
 - Optimize site-content images through Astro assets; use `public/` only for files that must be copied unchanged.
 - Use system fonts by default. If the design requires custom fonts, prefer Astro's font API or self-hosted/local assets over raw third-party font snippets.
 

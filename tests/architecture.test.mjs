@@ -21,12 +21,19 @@ test('repository declares the baseline project contract', async () => {
   }
 });
 
-test('package.json keeps the baseline framework-free', async () => {
+test('package.json keeps the baseline frontend lightweight and framework-free', async () => {
   const pkg = JSON.parse(await readFile(path.join(root, 'package.json'), 'utf8'));
   const allDependencies = { ...pkg.dependencies, ...pkg.devDependencies };
   for (const prohibited of ['react', 'react-dom', 'vue', 'svelte', '@sveltejs/kit', 'tailwindcss']) {
     assert.equal(prohibited in allDependencies, false, `${prohibited} must not be part of the base starter`);
   }
+  assert.equal(pkg.dependencies['astro-icon'], '^1.2.0');
+  assert.equal(pkg.devDependencies['@iconify-json/lucide'], '^1.2.126');
+
+  const astroConfig = await readFile(path.join(root, 'astro.config.ts'), 'utf8');
+  assert.match(astroConfig, /import icon from 'astro-icon';/);
+  assert.match(astroConfig, /\bicon\(\)/);
+
   assert.equal(pkg.engines.node, '^22.12.0 || ^24.0.0 || ^26.0.0');
   assert.equal((await readFile(path.join(root, '.nvmrc'), 'utf8')).trim(), '22.12.0');
   assert.equal(typeof pkg.scripts.check, 'string');

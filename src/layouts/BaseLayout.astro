@@ -2,7 +2,6 @@
 import Seo from '../components/integrations/seo/Seo.astro';
 import StructuredData from '../components/integrations/seo/StructuredData.astro';
 import GoogleAnalytics from '../components/integrations/analytics/GoogleAnalytics.astro';
-import { siteConfig } from '../config/site.ts';
 import type { JsonLdValue } from '../lib/seo.ts';
 
 interface Props {
@@ -23,7 +22,7 @@ const props = Astro.props;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <Seo {...props} />
-    <StructuredData data={props.structuredData} />
+    {props.structuredData && <StructuredData data={props.structuredData} />}
     <GoogleAnalytics />
     <slot name="head" />
   </head>

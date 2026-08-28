@@ -7,7 +7,7 @@ The starter is intentionally opinionated about architecture and deliberately uno
 ## Platform contract
 
 - **Framework:** Astro with static output by default.
-- **UI:** Semantic HTML + vanilla CSS; no React/Vue/Svelte/Tailwind by default.
+- **UI:** Semantic HTML + vanilla/scoped CSS, with Astro Icon + Lucide for interface icons; no React/Vue/Svelte/Tailwind by default.
 - **Hosting:** Cloudflare Workers + Static Assets through Wrangler.
 - **SEO:** Canonicals, Open Graph/Twitter metadata, optional JSON-LD, official Astro sitemap integration, generated `robots.txt`, custom no-index 404.
 - **Forms:** Cloudflare Worker `/api/contact`, same-origin defense in depth, rate limiting, server validation, honeypot, and Turnstile server verification.
@@ -231,6 +231,24 @@ Put images that should be transformed/optimized by Astro under `src/assets/` and
 
 The starter uses a system-font stack by default. If a client design requires a custom font, prefer Astro's font API or locally hosted fonts rather than pasting blocking third-party font snippets into page markup.
 
+## Icon standard
+
+Astro Icon is the canonical icon renderer and Lucide is the default interface icon set. Astro Icon inlines SVG at build/render time, so ordinary icons do not require client-side JavaScript.
+
+Use Lucide icons through the shared `Icon` component:
+
+```astro
+---
+import { Icon } from 'astro-icon/components';
+---
+
+<Icon name="lucide:arrow-right" size="1em" aria-hidden="true" />
+```
+
+Prefer `lucide:*` icons for common interface and semantic needs. Do not paste copied SVG paths into components or add another general-purpose icon library unless the design has a concrete requirement Lucide cannot satisfy. Client logos and bespoke brand artwork remain normal local assets rather than Lucide substitutions.
+
+Decorative icons should be hidden from assistive technology. An icon-only button or link must get its accessible name from the interactive element, for example with `aria-label` or visible/visually-hidden text.
+
 ## Accessibility baseline
 
 The starter provides a floor, not a compliance guarantee:
@@ -283,9 +301,10 @@ See `AGENTS.md` for the complete contract. At minimum:
 2. Keep business facts centralized.
 3. Use native HTML before JavaScript.
 4. Do not add a UI framework without a concrete requirement.
-5. Keep optional integrations centralized.
-6. Never expose server secrets.
-7. Never make the contact endpoint an arbitrary email relay.
-8. Keep vendor-specific email logic behind the provider boundary.
-9. Preserve the accessibility and Cloudflare header baselines unless a documented client requirement requires a deliberate change.
-10. Run `npm run verify` before deployment.
+5. Use Astro Icon + Lucide for standard interface icons instead of ad hoc inline SVGs or extra icon libraries.
+6. Keep optional integrations centralized.
+7. Never expose server secrets.
+8. Never make the contact endpoint an arbitrary email relay.
+9. Keep vendor-specific email logic behind the provider boundary.
+10. Preserve the accessibility and Cloudflare header baselines unless a documented client requirement requires a deliberate change.
+11. Run `npm run verify` before deployment.

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased — 2026-08-27
+- Added Astro Icon as the canonical icon renderer and Lucide as the default interface icon set.
+- Kept the existing vanilla/scoped CSS architecture and explicitly retained Tailwind as a non-default dependency.
+- Documented icon selection and accessibility rules for the starter and bootstrap workflow.
+- Added architecture assertions for the Astro Icon + Lucide baseline.
+
 ## V3 — 2026-08-15
 - Standardized the canonical bootstrap skill under `.agents/skills/` and removed `.codex/skills/`.
 - Added `starter-metadata.json` and a versioned `schemas/bootstrap-input.schema.json` contract.

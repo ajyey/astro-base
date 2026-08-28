@@ -1,3 +1,5 @@
+export {};
+
 interface ContactResponse {
   ok?: boolean;
   message?: string;

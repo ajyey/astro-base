@@ -21,10 +21,12 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
-    "astro": "^7.1.6"
+    "astro": "^7.1.6",
+    "astro-icon": "^1.2.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.9",
+    "@iconify-json/lucide": "^1.2.126",
     "typescript": "^6.0.3",
     "wrangler": "^4.115.0"
   }
