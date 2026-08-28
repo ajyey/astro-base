@@ -1,6 +1,6 @@
 import type { SiteConfig } from './types.ts';
 
-export const siteConfig = {
+export const siteConfig: SiteConfig = {
   name: 'Example Business',
   shortName: 'Example',
   url: 'https://example.com',
@@ -16,4 +16,4 @@ export const siteConfig = {
     },
   },
   seo: {},
-} satisfies SiteConfig;
+};

@@ -32,7 +32,7 @@ test('package.json keeps the baseline frontend lightweight and framework-free', 
 
   const astroConfig = await readFile(path.join(root, 'astro.config.ts'), 'utf8');
   assert.match(astroConfig, /import icon from 'astro-icon';/);
-  assert.match(astroConfig, /\\bicon\\(\\)/);
+  assert.match(astroConfig, /\bicon\(\)/);
 
   assert.equal(pkg.engines.node, '^22.12.0 || ^24.0.0 || ^26.0.0');
   assert.equal((await readFile(path.join(root, '.nvmrc'), 'utf8')).trim(), '22.12.0');
